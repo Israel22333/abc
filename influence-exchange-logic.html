@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>בורסת השפעה - הערות לוגיקה</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f5f0;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #667085;
+      --border: #d7d2c7;
+      --accent: #2563eb;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, "Noto Sans Hebrew", sans-serif;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+
+    article {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 18px 45px rgba(31, 41, 51, 0.08);
+      padding: 32px;
+    }
+
+    h1,
+    h2 {
+      line-height: 1.25;
+      margin: 0 0 16px;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    h2 {
+      border-top: 1px solid var(--border);
+      font-size: 1.35rem;
+      margin-top: 32px;
+      padding-top: 24px;
+    }
+
+    p,
+    li {
+      font-size: 1.05rem;
+    }
+
+    .note {
+      background: #eef4ff;
+      border-right: 4px solid var(--accent);
+      border-radius: 12px;
+      color: #1d3557;
+      margin: 24px 0;
+      padding: 16px 18px;
+    }
+
+    .math-block {
+      direction: ltr;
+      overflow-x: auto;
+      padding: 8px 0;
+    }
+
+    .symbols {
+      border-collapse: collapse;
+      margin-top: 16px;
+      width: 100%;
+    }
+
+    .symbols th,
+    .symbols td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: right;
+      vertical-align: top;
+    }
+
+    .symbols th {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .symbol {
+      direction: ltr;
+      font-family: "Times New Roman", serif;
+      font-size: 1.12rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["\\(", "\\)"]],
+        displayMath: [["\\[", "\\]"]]
+      },
+      svg: {
+        fontCache: "global"
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main>
+    <article>
+      <h1>בורסת השפעה - הערות לוגיקה</h1>
+      <p>
+        זהו מסמך עבודה להגדרה מדויקת של הלוגיקה במנגנון המשקול. בשלב זה הוא
+        מתמקד במעבר מן הסקייל, שהוא קלט של החבר בסביבה, אל החציון התיאורטי
+        של התפלגות המשקלים התיאורטיים.
+      </p>
+
+      <div class="note">
+        עיקרון מוצרי: החבר בוחר סקייל ודירוגים אינטואיטיביים; המערכת מתרגמת
+        אותם למשקלים, עלויות ועדכוני תקציב מאחורי הקלעים.
+      </div>
+
+      <h2>1. מעבר מסקייל לחציון תיאורטי</h2>
+      <p>
+        הסקייל \(s_{i,e}\) הוא סדר הגודל הכללי שהחבר \(i\) בוחר עבור
+        משקלי ההצבעות שלו בסביבה \(e\). הסקייל מוכפל במדד תקציבי היסטורי
+        שמנטר את היחס בין תקציב האזרח לבין סך העלויות שלו.
+      </p>
+
+      <table class="symbols">
+        <thead>
+          <tr>
+            <th>סימון</th>
+            <th>משמעות</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="symbol">\(i\)</td>
+            <td>אזרח / חבר מסוים</td>
+          </tr>
+          <tr>
+            <td class="symbol">\(e\)</td>
+            <td>סביבה / קהילה מסוימת</td>
+          </tr>
+          <tr>
+            <td class="symbol">\(t\)</td>
+            <td>נקודת בדיקה היסטורית</td>
+          </tr>
+          <tr>
+            <td class="symbol">\(B_i(t)\)</td>
+            <td>התקציב של האזרח \(i\) בזמן \(t\), כלומר סך הזיכויים</td>
+          </tr>
+          <tr>
+            <td class="symbol">\(C_i(t)\)</td>
+            <td>סך העלויות של האזרח \(i\) בזמן \(t\)</td>
+          </tr>
+          <tr>
+            <td class="symbol">\(W_i(t)\)</td>
+            <td>סך המשקלים של האזרח \(i\) בזמן \(t\)</td>
+          </tr>
+          <tr>
+            <td class="symbol">\(s_{i,e}\)</td>
+            <td>הסקייל שהחבר \(i\) בחר בסביבה \(e\)</td>
+          </tr>
+          <tr>
+            <td class="symbol">\(M^{\mathrm{theory}}_{i,e}\)</td>
+            <td>החציון התיאורטי של משקלי ההצבעות של \(i\) בסביבה \(e\)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        מקדם התקציב הרגעי מוגדר כך:
+      </p>
+
+      <div class="math-block">
+        \[
+        k_i(t)=\sqrt{\frac{B_i(t)}{C_i(t)}}
+        \]
+      </div>
+
+      <p>
+        החציון התיאורטי מוגדר כמכפלת הסקייל בממוצע ההיסטורי של סך המשקלים
+        כפול מקדם התקציב:
+      </p>
+
+      <div class="math-block">
+        \[
+        M^{\mathrm{theory}}_{i,e}
+        =
+        s_{i,e}
+        \cdot
+        \frac{1}{n}
+        \sum_{t=1}^{n}
+        \left(
+          W_i(t)
+          \sqrt{\frac{B_i(t)}{C_i(t)}}
+        \right)
+        \]
+      </div>
+
+      <p>
+        אם משתמשים במשקל פעילות לכל נקודת בדיקה, נסמן אותו \(a_i(t)\), ואז
+        מתקבל ממוצע משוקלל:
+      </p>
+
+      <div class="math-block">
+        \[
+        M^{\mathrm{theory}}_{i,e}
+        =
+        s_{i,e}
+        \cdot
+        \frac{
+          \sum_{t=1}^{n}
+          a_i(t)
+          W_i(t)
+          \sqrt{\frac{B_i(t)}{C_i(t)}}
+        }{
+          \sum_{t=1}^{n} a_i(t)
+        }
+        \]
+      </div>
+
+      <p>
+        מאחר שהמשקלים התיאורטיים נגזרים מהתפלגות לוג-נורמלית, המיו
+        התיאורטי הפנימי הוא:
+      </p>
+
+      <div class="math-block">
+        \[
+        \mu^{\mathrm{theory}}_{i,e}
+        =
+        \ln\left(M^{\mathrm{theory}}_{i,e}\right)
+        \]
+      </div>
+
+      <div class="note">
+        פרשנות: סקייל גבוה מעלה את החציון התיאורטי, אך אם העלויות המצטברות
+        של האזרח גדלות ביחס לתקציבו, מקדם התקציב יורד, ולכן המשקלים
+        התיאורטיים בהצבעות עתידיות יירדו.
+      </div>
+    </article>
+  </main>
+</body>
+</html>
